@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Katmanix — Modern web siteleri, e-ticaret ve dijital çözümler.">
+<title>Katmanix — Dijital Deneyim Stüdyosu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t = localStorage.getItem('katmanix_theme');
+  if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<style>
+:root{
+  --bg:#f4fbff; --bg-2:#ffffff; --bg-soft:#eef8ff; --bg-tint:#e6f4ff;
+  --text:#0f1430; --text-2:#3a4160; --muted:#6b7392; --muted-2:#9aa1bd;
+  --border:#d8e6f5; --border-2:#bcd4ee;
+  --cyan:#22d3ee; --blue:#3b82f6; --indigo:#6366f1; --violet:#7c5cfc; --navy:#1e2a5a;
+  --grad-ring:conic-gradient(from 210deg,#22d3ee,#3b82f6,#6366f1,#7c5cfc,#22d3ee);
+  --grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 40%,#7c5cfc 100%);
+  --grad-text:linear-gradient(135deg,#3b82f6 0%,#7c5cfc 100%);
+  --grad-soft:linear-gradient(135deg,rgba(34,211,238,.12),rgba(124,92,252,.12));
+  --radius:16px; --radius-sm:10px; --radius-lg:24px;
+  --shadow-sm:0 1px 2px rgba(30,42,90,.06);
+  --shadow:0 8px 30px rgba(59,130,246,.10);
+  --shadow-lg:0 24px 60px -12px rgba(59,130,246,.22);
+  --shadow-glow:0 12px 40px rgba(124,92,252,.25);
+  --success:#10b981; --error:#ef4444;
+  --glass:rgba(255,255,255,.7);
+  --nav-bg:rgba(244,251,255,.8);
+  --card-bg:#ffffff;
+  --input-bg:#f4fbff;
+  --cta-bg:#1e2a5a;
+}
+html[data-theme="dark"]{
+  --bg:#080a14; --bg-2:#0c0f1c; --bg-soft:#0a0d19; --bg-tint:#111627;
+  --text:#eef0ff; --text-2:#b6bcd6; --muted:#8b92ad; --muted-2:#6b7290;
+  --border:#1e2440; --border-2:#2a3155;
+  --navy:#ffffff;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  --shadow:0 8px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 60px -12px rgba(0,0,0,.5);
+  --shadow-glow:0 12px 40px rgba(124,92,252,.4);
+  --glass:rgba(18,22,40,.7);
+  --nav-bg:rgba(8,10,20,.8);
+  --card-bg:#0f1322;
+  --input-bg:#0a0d19;
+  --cta-bg:#111627;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-font-smoothing:antialiased;transition:background .3s}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;font-feature-settings:"cv02","cv03","cv04","cv11";transition:background .3s,color .3s}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icon-sm{width:16px;height:16px}
+.icon-lg{width:24px;height:24px}
+
+.scroll-bar{position:fixed;top:0;left:0;height:2px;background:var(--grad);z-index:1000;width:0%;transition:width .1s}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:all .3s;padding:20px 0}
+.nav.scrolled{background:var(--nav-bg);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--border);padding:12px 0}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.logo-mark{width:36px;height:36px;border-radius:50%;background:var(--grad-ring);padding:2px;display:grid;place-items:center;box-shadow:0 4px 14px rgba(99,102,241,.3);flex-shrink:0}
+.logo-mark-inner{width:100%;height:100%;border-radius:50%;background:var(--card-bg);display:grid;place-items:center;transition:background .3s}
+.nav-links{display:flex;gap:8px;align-items:center}
+.nav-links a{color:var(--text-2);font-weight:500;font-size:.9rem;padding:8px 14px;border-radius:8px;transition:all .2s}
+.nav-links a:hover{color:var(--navy);background:var(--bg-tint)}
+.nav-cta{padding:9px 18px!important;border-radius:9px;background:var(--grad)!important;color:#fff!important;font-weight:600;font-size:.9rem;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 14px rgba(99,102,241,.3)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:var(--shadow-glow)}
+
+.theme-toggle{width:38px;height:38px;border-radius:50%;background:var(--card-bg);border:1px solid var(--border);color:var(--text-2);display:grid;place-items:center;transition:all .2s;margin-left:4px}
+.theme-toggle:hover{border-color:var(--blue);color:var(--blue);transform:rotate(15deg)}
+.theme-toggle .sun{display:none}
+html[data-theme="dark"] .theme-toggle .sun{display:block}
+html[data-theme="dark"] .theme-toggle .moon{display:none}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px}
+.burger span{width:22px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+.hero{padding:170px 0 120px;position:relative;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;top:-250px;left:50%;transform:translateX(-50%);width:1400px;height:900px;background:radial-gradient(ellipse at 25% 25%,rgba(34,211,238,.18),transparent 55%),radial-gradient(ellipse at 75% 25%,rgba(124,92,252,.18),transparent 55%),radial-gradient(ellipse at 50% 70%,rgba(59,130,246,.12),transparent 55%);filter:blur(70px);pointer-events:none;z-index:-1}
+html[data-theme="dark"] .hero::before{opacity:.6}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(59,130,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.06) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at center,black 25%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,black 25%,transparent 70%)}
+html[data-theme="dark"] .hero::after{background-image:linear-gradient(rgba(99,102,241,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.1) 1px,transparent 1px)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;background:var(--glass);border:1px solid var(--border);border-radius:100px;font-size:.82rem;font-weight:500;color:var(--text-2);margin-bottom:28px;box-shadow:var(--shadow-sm);backdrop-filter:blur(10px)}
+.hero-badge .pill{padding:3px 10px;border-radius:100px;background:var(--grad);color:#fff;font-weight:700;font-size:.68rem;letter-spacing:.04em}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
+.hero h1{font-size:clamp(2.4rem,7vw,5.2rem);font-weight:800;letter-spacing:-.045em;line-height:1.02;max-width:1000px;margin:0 auto;color:var(--navy)}
+.hero h1 .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.hero p{color:var(--muted);max-width:620px;margin:26px auto 38px;font-size:1.15rem;line-height:1.65}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:.93rem;border:none;transition:all .25s;font-family:inherit;letter-spacing:-.01em}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-glow)}
+.btn-outline{background:var(--card-bg);color:var(--navy);border:1px solid var(--border-2);box-shadow:var(--shadow-sm)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.full{width:100%;justify-content:center}
+
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:680px;margin:76px auto 0;padding:24px;background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.stat{text-align:center;padding:8px}
+.stat-num{font-size:2.1rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stat-num .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{color:var(--muted);font-size:.82rem;margin-top:6px}
+
+section{padding:120px 0;position:relative}
+.section-head{text-align:center;max-width:720px;margin:0 auto 72px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px}
+.section-eyebrow::before,.section-eyebrow::after{content:"";width:24px;height:1px;background:var(--grad)}
+.section-title{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;color:var(--navy)}
+.section-title .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-sub{color:var(--muted);margin-top:16px;font-size:1.05rem;line-height:1.65}
+
+.services{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .3s}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.service{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .3s;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.service::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.service:hover{transform:translateY(-5px);border-color:var(--border-2);box-shadow:var(--shadow-lg)}
+.service:hover::before{transform:scaleX(1)}
+.service-icon{width:52px;height:52px;border-radius:14px;background:var(--grad-soft);border:1px solid var(--border);display:grid;place-items:center;margin-bottom:20px;color:var(--indigo);transition:all .3s}
+.service:hover .service-icon{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(99,102,241,.3)}
+.service h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;letter-spacing:-.02em;color:var(--navy)}
+.service p{color:var(--muted);font-size:.92rem;line-height:1.6}
+
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card-bg);box-shadow:var(--shadow);overflow:hidden}
+.process-step{padding:32px 26px;position:relative;border-right:1px solid var(--border);transition:background .3s}
+.process-step:hover{background:var(--bg-soft)}
+.process-step:last-child{border-right:none}
+.process-num{width:42px;height:42px;border-radius:50%;background:var(--grad-ring);padding:2px;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 6px 16px rgba(99,102,241,.25)}
+.process-num-inner{width:100%;height:100%;border-radius:50%;background:var(--card-bg);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:.85rem;letter-spacing:-.02em}
+.process-step h3{font-size:1rem;font-weight:700;margin-bottom:8px;letter-spacing:-.01em;color:var(--navy)}
+.process-step p{color:var(--muted);font-size:.88rem;line-height:1.6}
+
+.projects{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .3s}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.filter-btn{padding:8px 18px;border-radius:100px;background:var(--card-bg);border:1px solid var(--border);color:var(--text-2);font-weight:500;font-size:.85rem;transition:all .2s}
+.filter-btn:hover{border-color:var(--blue);color:var(--blue)}
+.filter-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(99,102,241,.35)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.project{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all .35s;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);position:relative}
+.project::before{content:"";position:absolute;inset:0;border-radius:var(--radius-lg);padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s;pointer-events:none}
+.project:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.project:hover::before{opacity:1}
+.project-img-wrap{overflow:hidden;position:relative;aspect-ratio:16/10;background:var(--bg-tint)}
+.project-img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.project:hover .project-img{transform:scale(1.06)}
+.project-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column}
+.project-cat{display:inline-block;padding:4px 12px;border-radius:100px;background:var(--grad-soft);color:var(--indigo);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;align-self:flex-start;border:1px solid rgba(99,102,241,.2)}
+.project-title{font-size:1.15rem;font-weight:700;margin-bottom:8px;letter-spacing:-.02em;line-height:1.3;color:var(--navy)}
+.project-desc{color:var(--muted);font-size:.9rem;flex:1;margin-bottom:18px;line-height:1.55}
+.project-more{font-size:.85rem;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:6px;transition:gap .2s}
+.project:hover .project-more{gap:12px}
+.project-empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:40px}
+
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.testimonial{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .3s;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.testimonial::after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.testimonial:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.testimonial:hover::after{transform:scaleX(1)}
+.testimonial-stars{display:flex;gap:2px;color:#fbbf24;margin-bottom:14px}
+.testimonial-stars svg{width:16px;height:16px;fill:currentColor}
+.testimonial-text{color:var(--text-2);font-size:.95rem;margin-bottom:20px;line-height:1.6}
+.testimonial-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--border)}
+.testimonial-avatar{width:42px;height:42px;border-radius:50%;background:var(--grad-ring);padding:2px;flex-shrink:0}
+.testimonial-avatar-inner{width:100%;height:100%;border-radius:50%;background:var(--card-bg);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:.82rem}
+.testimonial-name{font-weight:700;font-size:.9rem;letter-spacing:-.01em;color:var(--navy)}
+.testimonial-role{color:var(--muted);font-size:.8rem;margin-top:2px}
+
+.faq{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);transition:background .3s}
+.faq-list{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;transition:all .2s}
+.faq-item:hover{border-color:var(--border-2)}
+.faq-item.open{border-color:var(--blue);box-shadow:0 4px 20px rgba(59,130,246,.12)}
+.faq-q{width:100%;padding:20px 24px;background:none;border:none;color:var(--navy);font-size:.97rem;font-weight:600;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;letter-spacing:-.01em}
+.faq-q::after{content:"+";font-size:1.4rem;color:var(--blue);font-weight:300;transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{padding:0 24px 20px;color:var(--muted);font-size:.92rem;line-height:1.65}
+
+.cta{padding:120px 0}
+.cta-box{background:var(--cta-bg);border-radius:var(--radius-lg);padding:72px 48px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);transition:background .3s}
+.cta-box::before{content:"";position:absolute;top:-50%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(34,211,238,.45),transparent 60%);filter:blur(60px);pointer-events:none}
+.cta-box::after{content:"";position:absolute;bottom:-50%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(124,92,252,.5),transparent 60%);filter:blur(60px);pointer-events:none}
+.cta-box h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-.035em;color:#fff;position:relative;line-height:1.15}
+.cta-box p{color:rgba(255,255,255,.75);max-width:500px;margin:16px auto 32px;position:relative;font-size:1.05rem}
+.cta-box .btn{background:#fff;color:#1e2a5a;position:relative;font-weight:700}
+.cta-box .btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.4);background:#fff}
+
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin-bottom:16px;color:var(--navy)}
+.contact-info h2 .grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact-info p{color:var(--muted);margin-bottom:32px;font-size:1.02rem;line-height:1.65}
+.contact-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.contact-list li{display:flex;align-items:center;gap:14px;color:var(--text-2);font-size:.95rem;padding:14px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);transition:all .2s;box-shadow:var(--shadow-sm)}
+.contact-list li:hover{border-color:var(--blue);transform:translateX(4px)}
+.contact-list .ico{width:38px;height:38px;border-radius:10px;background:var(--grad-soft);border:1px solid var(--border);display:grid;place-items:center;color:var(--indigo);flex-shrink:0}
+.contact-form{background:var(--card-bg);border:1px solid var(--border);padding:32px;border-radius:var(--radius-lg);box-shadow:var(--shadow);position:relative;overflow:hidden;transition:background .3s}
+.contact-form::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;margin-bottom:8px;font-size:.85rem;font-weight:600;color:var(--navy);letter-spacing:-.01em}
+.form-group input,.form-group textarea{width:100%;padding:12px 14px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-family:inherit;font-size:.93rem;transition:all .2s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--muted-2)}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--blue);background:var(--card-bg);box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+.form-group textarea{resize:vertical;min-height:120px}
+.status{margin-top:14px;text-align:center;font-size:.88rem;min-height:20px;font-weight:500}
+.status.ok{color:var(--success)}
+.status.err{color:var(--error)}
+
+.footer{background:var(--bg-2);border-top:1px solid var(--border);padding:72px 0 32px;transition:background .3s}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{color:var(--muted);font-size:.9rem;margin-top:16px;max-width:300px;line-height:1.65}
+.footer-col h4{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{color:var(--text-2);font-size:.88rem;transition:color .2s}
+.footer-col a:hover{color:var(--blue)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.85rem}
+
+.modal{position:fixed;inset:0;background:rgba(15,20,48,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-content{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:720px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:scale(.96);transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 32px 64px -12px rgba(15,20,48,.35)}
+.modal.open .modal-content{transform:scale(1)}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:var(--card-bg);border:1px solid var(--border);color:var(--navy);font-size:1.5rem;line-height:1;z-index:2;box-shadow:var(--shadow);transition:all .2s}
+.modal-close:hover{background:var(--grad);color:#fff;border-color:transparent}
+.modal-img{width:100%;height:300px;object-fit:cover;background:var(--bg-tint)}
+.modal-body{padding:32px}
+.modal-body h3{font-size:1.6rem;font-weight:800;margin-bottom:10px;letter-spacing:-.03em;color:var(--navy)}
+.modal-body p{color:var(--muted);margin-bottom:20px;line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{background:var(--grad-soft);border:1px solid rgba(99,102,241,.2);color:var(--indigo);padding:5px 12px;border-radius:100px;font-size:.78rem;font-weight:600}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  .contact-inner{grid-template-columns:1fr;gap:40px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .footer-brand{grid-column:1/-1}
+  .process-step{border-right:none;border-bottom:1px solid var(--border)}
+  .process-step:last-child{border-bottom:none}
+  .hero-stats{grid-template-columns:1fr;gap:0;padding:8px}
+  .stat{padding:16px;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:none}
+}
+@media(max-width:768px){
+  .nav-links{position:fixed;top:64px;left:12px;right:12px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);flex-direction:column;padding:12px;gap:4px;transform:translateY(-120%);transition:transform .3s;box-shadow:var(--shadow-lg)}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{width:100%;padding:12px 14px}
+  .burger{display:flex}
+  .hero{padding:130px 0 80px}
+  .form-row{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+  section{padding:80px 0}
+  .cta-box{padding:48px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-bar" id="scroll-bar"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <span class="logo-mark-inner">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4L4 10l12 6 12-6-12-6z" fill="url(#g1)" opacity=".5"/>
+            <path d="M4 16l12 6 12-6" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 22l12 6 12-6" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g1" x1="4" y1="4" x2="28" y2="16"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cfc"/></linearGradient>
+              <linearGradient id="g2" x1="4" y1="16" x2="28" y2="22"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#7c5cfc"/></linearGradient>
+              <linearGradient id="g3" x1="4" y1="22" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+            </defs>
+          </svg>
+        </span>
+      </span>
+      <span class="logo-text" id="logo-text">katmanix</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#services">Hizmetler</a>
+      <a href="#process">Süreç</a>
+      <a href="#projects">Projeler</a>
+      <a href="#testimonials">Yorumlar</a>
+      <a href="#faq">SSS</a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Tema değiştir">
+        <svg class="icon moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <a href="#contact" class="nav-cta">Teklif Al</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge" id="hero-badge">
+      <span class="pill" id="badge-pill">YENİ</span>
+      <span class="dot"></span>
+      <span id="badge-text">Yeni projelere açığız</span>
+    </div>
+    <h1 id="hero-title">Dijitalde <span class="grad">fark yaratan</span><br>web siteleri</h1>
+    <p id="hero-desc">Modern tasarım, güçlü altyapı ve ölçeklenebilir çözümler. İşletmenizi internete taşımak için ihtiyacınız olan her şey.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">Projeleri Gör
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#contact" class="btn btn-outline">Ücretsiz Teklif Al</a>
+    </div>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat"><div class="stat-num"><span class="grad">50+</span></div><div class="stat-label">Tamamlanan Proje</div></div>
+      <div class="stat"><div class="stat-num"><span class="grad">100%</span></div><div class="stat-label">Müşteri Memnuniyeti</div></div>
+      <div class="stat"><div class="stat-num"><span class="grad">24/7</span></div><div class="stat-label">Destek</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Hizmetlerimiz</div>
+      <h2 class="section-title">Size <span class="grad">ne</span> sunuyoruz?</h2>
+      <p class="section-sub">Her ihtiyaca uygun, ölçeklenebilir dijital çözümler.</p>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <div class="service reveal">
+        <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+        <h3>Web Tasarım</h3>
+        <p>Markanıza özel, modern ve mobil uyumlu tasarımlar.</p>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+        <h3>E-Ticaret</h3>
+        <p>Hızlı, güvenli ve satış odaklı e-ticaret siteleri.</p>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <h3>Mobil Uyumlu</h3>
+        <p>Her ekranda kusursuz görünen responsive tasarımlar.</p>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <h3>Performans</h3>
+        <p>Hızlı yüklenen, SEO dostu siteler.</p>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Güvenlik</h3>
+        <p>SSL, güvenlik başlıkları, düzenli yedekleme.</p>
+      </div>
+      <div class="service reveal">
+        <div class="service-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Bakım & Destek</h3>
+        <p>Yayın sonrası güncelleme ve teknik destek.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Nasıl Çalışıyoruz</div>
+      <h2 class="section-title">4 adımda <span class="grad">yayında</span></h2>
+      <p class="section-sub">Basit, şeffaf ve öngörülebilir bir süreç.</p>
+    </div>
+    <div class="process-grid reveal">
+      <div class="process-step"><div class="process-num"><div class="process-num-inner">01</div></div><h3>Dinliyoruz</h3><p>İhtiyaçlarınızı ve hedeflerinizi konuşuyoruz.</p></div>
+      <div class="process-step"><div class="process-num"><div class="process-num-inner">02</div></div><h3>Tasarlıyoruz</h3><p>Modern ve markanıza özel arayüz tasarımı.</p></div>
+      <div class="process-step"><div class="process-num"><div class="process-num-inner">03</div></div><h3>Geliştiriyoruz</h3><p>Temiz kod, hızlı altyapı ve entegrasyonlar.</p></div>
+      <div class="process-step"><div class="process-num"><div class="process-num-inner">04</div></div><h3>Yayınlıyoruz</h3><p>Test ediyor, yayına alıyor ve yanınızda oluyoruz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Portfolyo</div>
+      <h2 class="section-title">Yaptığımız <span class="grad">işler</span></h2>
+      <p class="section-sub">Her biri özenle tasarlanmış, ihtiyaca özel çözümler.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="projects-grid" id="project-grid">
+      <p class="project-empty" id="projects-loading">Yükleniyor...</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Müşteri Yorumları</div>
+      <h2 class="section-title">Bizi <span class="grad">tercih edenler</span></h2>
+      <p class="section-sub">Gerçek müşteri deneyimleri.</p>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid">
+      <div class="testimonial reveal">
+        <div class="testimonial-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="testimonial-text">"Sitemiz çok hızlı ve şık oldu. Satışlarımız 2 haftada %40 arttı. Ekip gerçekten işini biliyor."</p>
+        <div class="testimonial-author"><div class="testimonial-avatar"><div class="testimonial-avatar-inner">AY</div></div><div><div class="testimonial-name">Ayşe Yılmaz</div><div class="testimonial-role">Moda Mağazası Sahibi</div></div></div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="testimonial-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="testimonial-text">"Kurumsal sitemiz için mükemmel bir iş çıkardılar. Süreç boyunca her adımda bilgilendirildik."</p>
+        <div class="testimonial-author"><div class="testimonial-avatar"><div class="testimonial-avatar-inner">MK</div></div><div><div class="testimonial-name">Mehmet Kaya</div><div class="testimonial-role">Genel Müdür, Teknoloji A.Ş.</div></div></div>
+      </div>
+      <div class="testimonial reveal">
+        <div class="testimonial-stars"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <p class="testimonial-text">"Restoranımızın menüsünü QR kodla dijitalleştirdiler. Müşterilerimiz çok memnun."</p>
+        <div class="testimonial-author"><div class="testimonial-avatar"><div class="testimonial-avatar-inner">ZD</div></div><div><div class="testimonial-name">Zeynep Demir</div><div class="testimonial-role">Restoran Sahibi</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">SSS</div>
+      <h2 class="section-title">Sıkça sorulan <span class="grad">sorular</span></h2>
+      <p class="section-sub">Merak ettikleriniz burada.</p>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">Bir web sitesi ne kadar sürede hazır olur?</button>
+        <div class="faq-a">Projenin kapsamına göre değişir. Basit tanıtım siteleri 3-5 gün, e-ticaret siteleri 2-3 hafta sürebilir.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Siteyi kendim güncelleyebilir miyim?</button>
+        <div class="faq-a">Evet. İhtiyacınıza göre basit bir yönetim paneli kuruyoruz.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Mobil uyumlu mu olacak?</button>
+        <div class="faq-a">Kesinlikle. Tüm projelerimiz mobil öncelikli yaklaşımla tasarlanır.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Fiyatlandırma nasıl?</button>
+        <div class="faq-a">Her proje farklı. İhtiyaçlarınızı dinledikten sonra net bir teklif sunuyoruz.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Yayın sonrası destek var mı?</button>
+        <div class="faq-a">Evet. İlk 30 gün ücretsiz bakım ve destek sunuyoruz.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2 id="cta-title">Projenizi konuşalım mı?</h2>
+      <p id="cta-desc">Ücretsiz danışmanlık için bize ulaşın. 24 saat içinde dönüş yapıyoruz.</p>
+      <a href="#contact" class="btn">Hemen İletişime Geç
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-inner">
+    <div class="contact-info reveal">
+      <div class="section-eyebrow">İletişim</div>
+      <h2 id="contact-title">Projenizi <span class="grad">başlatalım</span></h2>
+      <p id="contact-desc">Bir fikriniz var mı? Ne yapmak istediğinizi anlatın, size en uygun çözümü sunalım.</p>
+      <ul class="contact-list" id="contact-list">
+        <li><span class="ico"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span><span class="ci-text">info@katmanix.com</span></li>
+        <li><span class="ico"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span class="ci-text">Yanıt süresi: 24 saat</span></li>
+        <li><span class="ico"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="ci-text">Tüm Türkiye'ye hizmet</span></li>
+      </ul>
+    </div>
+    <form id="contact-form" class="contact-form reveal" autocomplete="off">
+      <div class="form-row">
+        <div class="form-group"><label for="name">Ad Soyad *</label><input type="text" id="name" name="name" required minlength="2" maxlength="80" placeholder="Adınız Soyadınız"></div>
+        <div class="form-group"><label for="email">E-posta *</label><input type="email" id="email" name="email" required placeholder="ornek@mail.com"></div>
+      </div>
+      <div class="form-group"><label for="subject">Konu *</label><input type="text" id="subject" name="subject" required minlength="2" maxlength="120" placeholder="Örn: E-ticaret sitesi yaptırmak istiyorum"></div>
+      <div class="form-group"><label for="message">Mesajınız *</label><textarea id="message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Projeniz hakkında detayları yazın..."></textarea></div>
+      <button type="submit" class="btn btn-primary full" id="submit-btn">Mesajı Gönder
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p id="form-status" class="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark"><span class="logo-mark-inner"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 4L4 10l12 6 12-6-12-6z" fill="url(#fg1)" opacity=".5"/><path d="M4 16l12 6 12-6" stroke="url(#fg2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 22l12 6 12-6" stroke="url(#fg3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="fg1" x1="4" y1="4" x2="28" y2="16"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#7c5cfc"/></linearGradient><linearGradient id="fg2" x1="4" y1="16" x2="28" y2="22"><stop stop-color="#3b82f6"/><stop offset="1" stop-color="#7c5cfc"/></linearGradient><linearGradient id="fg3" x1="4" y1="22" x2="28" y2="28"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs></svg></span></span>
+          <span class="logo-text">katmanix</span>
+        </a>
+        <p>Modern web siteleri ve dijital çözümler. İşletmenizi internete taşıyoruz.</p>
+      </div>
+      <div class="footer-col"><h4>Hizmetler</h4><ul><li><a href="#services">Web Tasarım</a></li><li><a href="#services">E-Ticaret</a></li><li><a href="#services">SEO</a></li><li><a href="#services">Bakım</a></li></ul></div>
+      <div class="footer-col"><h4>Şirket</h4><ul><li><a href="#process">Süreç</a></li><li><a href="#projects">Projeler</a></li><li><a href="#testimonials">Yorumlar</a></li><li><a href="#faq">SSS</a></li></ul></div>
+      <div class="footer-col"><h4>İletişim</h4><ul><li><a href="mailto:info@katmanix.com">info@katmanix.com</a></li><li><a href="#contact">Teklif Al</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> Katmanix. Tüm hakları saklıdır.</p>
+      <p>Made in Turkey</p>
+    </div>
+  </div>
+</footer>
+
+<div id="preview-modal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close" id="modal-close">×</button>
+    <img id="modal-img" class="modal-img" src="" alt="">
+    <div class="modal-body">
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <div id="modal-tags" class="tags"></div>
+      <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-primary">Siteyi Ziyaret Et
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FIREBASE (Firestore + Realtime DB) ============ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, serverTimestamp, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB3rqzs0uYk5c8Rlj3_Ad9NqYIafFlvWn0",
+  authDomain: "katmanix-e346b.firebaseapp.com",
+  databaseURL: "https://katmanix-e346b-default-rtdb.firebaseio.com",
+  projectId: "katmanix-e346b",
+  storageBucket: "katmanix-e346b.firebasestorage.app",
+  messagingSenderId: "857246337789",
+  appId: "1:857246337789:web:2d0a1b0568f2d01d8a8c94",
+  measurementId: "G-BS3PFH21JL"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const rtdb = getDatabase(app);
+
+(function () {
+  "use strict";
+
+  const escapeHtml = (str) => String(str ?? "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+  const $ = (id) => document.getElementById(id);
+
+  // ============ TEMA ============
+  const getTheme = () => document.documentElement.getAttribute("data-theme") || "light";
+  const setTheme = (t) => {
+    document.documentElement.setAttribute("data-theme", t);
+    localStorage.setItem("katmanix_theme", t);
+  };
+  $("theme-toggle").addEventListener("click", () => setTheme(getTheme() === "dark" ? "light" : "dark"));
+
+  // ============ SCROLL / NAV ============
+  const scrollBar = $("scroll-bar");
+  window.addEventListener("scroll", () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.width = (window.scrollY / h * 100) + "%";
+  });
+  const nav = $("nav");
+  window.addEventListener("scroll", () => nav.classList.toggle("scrolled", window.scrollY > 20));
+  const burger = $("burger"); const navLinks = $("nav-links");
+  burger.addEventListener("click", () => { burger.classList.toggle("open"); navLinks.classList.toggle("open"); });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { burger.classList.remove("open"); navLinks.classList.remove("open"); }));
+
+  // ============ REVEAL ============
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: "0px 0px -60px 0px" });
+  const initReveal = () => document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+  // ============ FIRESTORE YARDIMCILARI ============
+  async function fetchProjects() {
+    try {
+      const snap = await getDocs(collection(db, "projects"));
+      const list = [];
+      snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      list.sort((a,b) => (a.order || 0) - (b.order || 0));
+      return list;
+    } catch (e) { console.error("Projeler yüklenemedi:", e); return []; }
+  }
+  async function fetchServices() {
+    try {
+      const snap = await getDocs(collection(db, "services"));
+      const list = [];
+      snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      list.sort((a,b) => (a.order || 0) - (b.order || 0));
+      return list;
+    } catch { return []; }
+  }
+  async function fetchTestimonials() {
+    try {
+      const snap = await getDocs(collection(db, "testimonials"));
+      const list = [];
+      snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      list.sort((a,b) => (a.order || 0) - (b.order || 0));
+      return list;
+    } catch { return []; }
+  }
+  async function fetchFaq() {
+    try {
+      const snap = await getDocs(collection(db, "faq"));
+      const list = [];
+      snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+      list.sort((a,b) => (a.order || 0) - (b.order || 0));
+      return list;
+    } catch { return []; }
+  }
+  async function fetchSettings() {
+    try { const d = await getDoc(doc(db, "settings", "site")); return d.exists() ? d.data() : {}; } catch { return {}; }
+  }
+  async function fetchStats() {
+    try { const d = await getDoc(doc(db, "settings", "stats")); return d.exists() ? d.data() : null; } catch { return null; }
+  }
+  async function fetchContactInfo() {
+    try { const d = await getDoc(doc(db, "settings", "contact")); return d.exists() ? d.data() : {}; } catch { return {}; }
+  }
+
+  // ============ UYGULAMA FONKSİYONLARI ============
+  function applySettings(s) {
+    if (!s) return;
+    if (s.brand) document.querySelectorAll(".logo-text").forEach(el => el.textContent = s.brand);
+    if (s.title) document.title = s.title;
+    if (s.heroLine1 || s.heroHighlight || s.heroLine2) {
+      const h1 = $("hero-title");
+      if (h1) h1.innerHTML = `${escapeHtml(s.heroLine1 || "Dijitalde")} <span class="grad">${escapeHtml(s.heroHighlight || "fark yaratan")}</span><br>${escapeHtml(s.heroLine2 || "web siteleri")}`;
+    }
+    if (s.heroDesc) { const p = $("hero-desc"); if (p) p.textContent = s.heroDesc; }
+    if (s.badgePill) { const el = $("badge-pill"); if (el) el.textContent = s.badgePill; }
+    if (s.badgeText) { const el = $("badge-text"); if (el) el.textContent = s.badgeText; }
+    if (s.ctaTitle) { const el = $("cta-title"); if (el) el.textContent = s.ctaTitle; }
+    if (s.ctaDesc) { const el = $("cta-desc"); if (el) el.textContent = s.ctaDesc; }
+  }
+
+  function applyStats(s) {
+    if (!s) return;
+    const nums = document.querySelectorAll(".hero-stats .stat-num .grad");
+    const labels = document.querySelectorAll(".hero-stats .stat-label");
+    [s.stat1, s.stat2, s.stat3].forEach((st, i) => {
+      if (st && st.value && nums[i]) nums[i].textContent = st.value;
+      if (st && st.label && labels[i]) labels[i].textContent = st.label;
+    });
+  }
+
+  function applyContactInfo(c) {
+    if (!c) return;
+    if (c.title) {
+      const h2 = $("contact-title");
+      if (h2) {
+        const parts = c.title.split(" ");
+        const last = parts.pop();
+        h2.innerHTML = escapeHtml(parts.join(" ")) + ' <span class="grad">' + escapeHtml(last) + '</span>';
+      }
+    }
+    if (c.desc) { const p = $("contact-desc"); if (p) p.textContent = c.desc; }
+    const texts = document.querySelectorAll("#contact-list .ci-text");
+    [c.line1, c.line2, c.line3].forEach((txt, i) => { if (txt && texts[i]) texts[i].textContent = txt; });
+  }
+
+  const ICONS = {
+    design: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>`,
+    cart: `<svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+    mobile: `<svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+    bolt: `<svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    shield: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    tool: `<svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+    code: `<svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    globe: `<svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+  };
+
+  function applyServices(services) {
+    if (!services || !services.length) return;
+    const grid = $("services-grid"); if (!grid) return;
+    grid.innerHTML = services.map(s => `
+      <div class="service reveal">
+        <div class="service-icon">${ICONS[s.icon] || ICONS.design}</div>
+        <h3>${escapeHtml(s.title)}</h3>
+        <p>${escapeHtml(s.description || "")}</p>
+      </div>
+    `).join("");
+    grid.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+  }
+
+  function applyTestimonials(list) {
+    if (!list || !list.length) return;
+    const grid = $("testimonials-grid"); if (!grid) return;
+    const starSvg = `<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    grid.innerHTML = list.map(t => {
+      const initials = (t.name || "").split(" ").map(w => w[0]).join("").toUpperCase().slice(0, 2);
+      const rating = Math.max(1, Math.min(5, parseInt(t.rating || 5, 10)));
+      const stars = Array(rating).fill(starSvg).join("");
+      return `<div class="testimonial reveal">
+        <div class="testimonial-stars">${stars}</div>
+        <p class="testimonial-text">"${escapeHtml(t.text || "")}"</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><div class="testimonial-avatar-inner">${escapeHtml(initials)}</div></div>
+          <div><div class="testimonial-name">${escapeHtml(t.name)}</div><div class="testimonial-role">${escapeHtml(t.role || "")}</div></div>
+        </div>
+      </div>`;
+    }).join("");
+    grid.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+  }
+
+  function bindFaq() {
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+  }
+
+  function applyFaq(list) {
+    if (!list || !list.length) return;
+    const wrap = $("faq-list"); if (!wrap) return;
+    wrap.innerHTML = list.map(f => `<div class="faq-item"><button class="faq-q">${escapeHtml(f.q)}</button><div class="faq-a">${escapeHtml(f.a)}</div></div>`).join("");
+    bindFaq();
+  }
+
+  // ============ PROJELER ============
+  let allProjects = [];
+  let activeFilter = "Tümü";
+
+  function renderFilters() {
+    const cats = ["Tümü", ...new Set(allProjects.map(p => p.category).filter(Boolean))];
+    const filters = $("filters");
+    filters.innerHTML = cats.map(cat => `<button class="filter-btn ${cat === activeFilter ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join("");
+    filters.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.cat;
+        renderFilters();
+        renderProjects(activeFilter === "Tümü" ? allProjects : allProjects.filter(p => p.category === activeFilter));
+      });
+    });
+  }
+
+  function renderProjects(projects) {
+    const grid = $("project-grid");
+    if (!projects.length) { grid.innerHTML = '<p class="project-empty">Bu kategoride henüz proje yok.</p>'; return; }
+    grid.innerHTML = projects.map(p => `
+      <article class="project" data-slug="${escapeHtml(p.slug || p.id)}">
+        <div class="project-img-wrap">
+          <img class="project-img" src="${escapeHtml(p.previewImage || 'https://picsum.photos/seed/' + encodeURIComponent(p.slug || p.id) + '/800/500')}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.src='https://picsum.photos/seed/placeholder/800/500'">
+        </div>
+        <div class="project-body">
+          <span class="project-cat">${escapeHtml(p.category || "Proje")}</span>
+          <h3 class="project-title">${escapeHtml(p.title)}</h3>
+          <p class="project-desc">${escapeHtml(p.description || "")}</p>
+          <span class="project-more">Ön izlemeyi gör <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </article>
+    `).join("");
+    grid.querySelectorAll(".project").forEach(card => card.addEventListener("click", () => openPreview(card.dataset.slug)));
+  }
+
+  function openPreview(slug) {
+    const p = allProjects.find(x => (x.slug || x.id) === slug);
+    if (!p) return;
+    const img = $("modal-img");
+    img.src = p.previewImage || `https://picsum.photos/seed/${encodeURIComponent(slug)}/800/500`;
+    img.onerror = function () { this.src = "https://picsum.photos/seed/placeholder/800/500"; };
+    $("modal-title").textContent = p.title || "";
+    $("modal-desc").textContent = p.description || "";
+    $("modal-link").href = p.url || "#";
+    const tags = Array.isArray(p.tags) ? p.tags : [];
+    $("modal-tags").innerHTML = tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+    $("preview-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closePreview() { $("preview-modal").classList.remove("open"); document.body.style.overflow = ""; }
+  $("modal-close").addEventListener("click", closePreview);
+  $("preview-modal").addEventListener("click", (e) => { if (e.target.id === "preview-modal") closePreview(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePreview(); });
+
+  // ============ FORM ============
+  $("contact-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("form-status");
+    const submitBtn = $("submit-btn");
+    status.textContent = "Gönderiliyor...";
+    status.className = "status";
+    submitBtn.disabled = true; submitBtn.style.opacity = "0.6";
+
+    const data = {
+      name: e.target.name.value.trim(),
+      email: e.target.email.value.trim(),
+      subject: e.target.subject.value.trim(),
+      message: e.target.message.value.trim(),
+      createdAt: serverTimestamp(),
+      createdAtClient: new Date().toISOString(),
+      userAgent: navigator.userAgent.slice(0, 200)
+    };
+
+    if (data.name.length < 2 || data.email.length < 5 || data.subject.length < 2 || data.message.length < 10) {
+      status.textContent = "Lütfen tüm alanları doldurun."; status.className = "status err";
+      submitBtn.disabled = false; submitBtn.style.opacity = "1"; return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      status.textContent = "Geçerli bir e-posta girin."; status.className = "status err";
+      submitBtn.disabled = false; submitBtn.style.opacity = "1"; return;
+    }
+
+    try {
+      await addDoc(collection(db, "messages"), data);
+      status.textContent = "Mesajınız alındı. En kısa sürede dönüş yapacağız."; status.className = "status ok";
+      e.target.reset();
+    } catch (err) {
+      console.error("Mesaj gönderilemedi:", err);
+      status.textContent = "Gönderilemedi. Lütfen tekrar deneyin."; status.className = "status err";
+    } finally {
+      submitBtn.disabled = false; submitBtn.style.opacity = "1";
+    }
+  });
+
+  // ============ REALTIME DATABASE — CANLI DİNLEME ============
+  function initRealtime() {
+    try {
+      // settings
+      onValue(ref(rtdb, "settings/site"), (snap) => {
+        const val = snap.val();
+        if (val) applySettings(val);
+      });
+      onValue(ref(rtdb, "settings/stats"), (snap) => {
+        const val = snap.val();
+        if (val) applyStats(val);
+      });
+      onValue(ref(rtdb, "settings/contact"), (snap) => {
+        const val = snap.val();
+        if (val) applyContactInfo(val);
+      });
+
+      // services
+      onValue(ref(rtdb, "services"), (snap) => {
+        const val = snap.val();
+        if (val) {
+          const list = Object.entries(val).map(([id, v]) => ({ id, ...v }));
+          list.sort((a,b) => (a.order || 0) - (b.order || 0));
+          applyServices(list);
+        }
+      });
+
+      // testimonials
+      onValue(ref(rtdb, "testimonials"), (snap) => {
+        const val = snap.val();
+        if (val) {
+          const list = Object.entries(val).map(([id, v]) => ({ id, ...v }));
+          list.sort((a,b) => (a.order || 0) - (b.order || 0));
+          applyTestimonials(list);
+        }
+      });
+
+      // faq
+      onValue(ref(rtdb, "faq"), (snap) => {
+        const val = snap.val();
+        if (val) {
+          const list = Object.entries(val).map(([id, v]) => ({ id, ...v }));
+          list.sort((a,b) => (a.order || 0) - (b.order || 0));
+          applyFaq(list);
+        }
+      });
+
+      // projects — live
+      onValue(ref(rtdb, "projects"), (snap) => {
+        const val = snap.val();
+        if (val) {
+          const list = Object.entries(val).map(([id, v]) => ({ id, ...v }));
+          list.sort((a,b) => (a.order || 0) - (b.order || 0));
+          allProjects = list;
+          if (!allProjects.length) {
+            $("project-grid").innerHTML = '<p class="project-empty">Henüz proje eklenmedi. Admin panelinden ekleyin.</p>';
+            $("filters").innerHTML = "";
+          } else {
+            renderFilters();
+            renderProjects(activeFilter === "Tümü" ? allProjects : allProjects.filter(p => p.category === activeFilter));
+          }
+        }
+      });
+    } catch (e) { console.error("Realtime başlatılamadı:", e); }
+  }
+
+  // ============ BAŞLAT ============
+  $("year").textContent = new Date().getFullYear();
+  initReveal();
+  bindFaq();
+
+  // 1) Firestore'dan ilk yükleme (yedek / anlık görüntü)
+  Promise.all([
+    fetchSettings(), fetchStats(), fetchContactInfo(),
+    fetchProjects(), fetchServices(), fetchTestimonials(), fetchFaq()
+  ]).then(([settings, stats, contactInfo, projects, services, testimonials, faq]) => {
+    applySettings(settings);
+    applyStats(stats);
+    applyContactInfo(contactInfo);
+    applyServices(services);
+    applyTestimonials(testimonials);
+    applyFaq(faq);
+    allProjects = projects;
+    if (!allProjects.length) {
+      $("project-grid").innerHTML = '<p class="project-empty">Henüz proje eklenmedi. Admin panelinden ekleyin.</p>';
+      $("filters").innerHTML = "";
+    } else {
+      renderFilters();
+      renderProjects(allProjects);
+    }
+  }).catch(err => {
+    console.error("Firestore yükleme hatası:", err);
+  }).finally(() => {
+    // 2) Realtime Database dinleyicileri başlat (canlı senkron)
+    initRealtime();
+  });
+})();
+</script>
+</body>
+</html>
